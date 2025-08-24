@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Interactive rating component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: hsl(216, 12%, 8%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .card {
+      background-color: hsl(213, 19%, 18%);
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 350px;
+      text-align: left;
+    }
+
+    .icon img {
+      background-color: hsl(213, 19%, 25%);
+      padding: 0.7rem;
+      border-radius: 50%;
+    }
+
+    h2 {
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    p {
+      color: hsl(217, 12%, 63%);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .ratings {
+      display: flex;
+      justify-content: space-between;
+      margin: 1.5rem 0;
+    }
+
+    .rating-btn {
+      background-color: hsl(213, 19%, 25%);
+      border: none;
+      color: hsl(217, 12%, 63%);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .rating-btn:hover {
+      background-color: hsl(25, 97%, 53%);
+      color: white;
+    }
+
+    .rating-btn.active {
+      background-color: hsl(217, 12%, 63%);
+      color: white;
+    }
+
+    .submit-btn {
+      background-color: hsl(25, 97%, 53%);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      width: 100%;
+      border-radius: 2rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .submit-btn:hover {
+      background-color: white;
+      color: hsl(25, 97%, 53%);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .thankyou-img img {
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    .selected-text {
+      text-align: center;
+      background-color: hsl(213, 19%, 25%);
+      color: hsl(25, 97%, 53%);
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .thankyou-text {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Rating state start -->
+  <div class="card" id="rating-card">
+    <div class="icon">
+      <img src="./images/icon-star.svg" alt="Star icon">
+    </div>
+    <h2>How did we do?</h2>
+    <p>
+      Please let us know how we did with your support request.
+      All feedback is appreciated to help us improve our offering!
+    </p>
+    <div class="ratings">
+      <button class="rating-btn" data-rating="1">1</button>
+      <button class="rating-btn" data-rating="2">2</button>
+      <button class="rating-btn" data-rating="3">3</button>
+      <button class="rating-btn" data-rating="4">4</button>
+      <button class="rating-btn" data-rating="5">5</button>
+    </div>
+    <button class="submit-btn" id="submit-btn">Submit</button>
+  </div>
+  <!-- Rating state end -->
+
+  <!-- Thank you state start -->
+  <div class="card hidden" id="thankyou-card">
+    <div class="thankyou-img">
+      <img src="./images/illustration-thank-you.svg" alt="Thank you illustration">
+    </div>
+    <p class="selected-text">You selected <span id="selected-rating">4</span> out of 5</p>
+    <h2>Thank you!</h2>
+    <p class="thankyou-text">
+      We appreciate you taking the time to give a rating.
+      If you ever need more support, don’t hesitate to get in touch!
+    </p>
+  </div>
+  <!-- Thank you state end -->
+
+
+
+
+  <!-- Rating state start -->
+  <!-- Thank you state end -->
+
+
+
+<script>
+  const ratingButtons = document.querySelectorAll('.rating-btn');
+  const submitBtn = document.getElementById('submit-btn');
+  const ratingCard = document.getElementById('rating-card');
+  const thankyouCard = document.getElementById('thankyou-card');
+  const selectedRatingText = document.getElementById('selected-rating');
+
+  let selectedRating = null;
+
+  // Handle rating button click
+  ratingButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      ratingButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedRating = btn.dataset.rating;
+    });
+  });
+
+  // Handle submit click
+  submitBtn.addEventListener('click', () => {
+    if (selectedRating) {
+      selectedRatingText.textContent = selectedRating;
+      ratingCard.classList.add('hidden');
+      thankyouCard.classList.remove('hidden');
+    } else {
+      alert('Please select a rating before submitting.');
+    }
+  });
+</script>
+  <!-- <footer>
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </div>
+  </footer> -->
+</body>
+
+</html>
